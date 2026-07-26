@@ -22,11 +22,15 @@ service cloud.firestore {
     }
 
     // Items are publicly browsable. Only the owning shopkeeper can manage
-    // their own store's items.
+    // their own store's items, except that customers can update the stock level when purchasing.
     match /items/{itemId} {
       allow read: if true;
       allow create: if isSignedIn() && request.resource.data.storeId == request.auth.uid;
-      allow update, delete: if isSignedIn() && resource.data.storeId == request.auth.uid;
+      allow update: if isSignedIn() && (
+        resource.data.storeId == request.auth.uid ||
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock']) && request.resource.data.stock >= 0)
+      );
+      allow delete: if isSignedIn() && resource.data.storeId == request.auth.uid;
     }
 
     // A buyer can create an order for themselves. Only the buyer or the
