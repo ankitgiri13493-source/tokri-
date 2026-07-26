@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your cart — Tokri</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 9H20L18.5 20.5C18.4 21.3 17.7 22 16.9 22H7.1C6.3 22 5.6 21.3 5.5 20.5L4 9Z" stroke="#1F5C3F" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M8 9C8 5 9.5 2 12 2C14.5 2 16 5 16 9" stroke="#FF8A34" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M7 13H17M7.6 16.5H16.4" stroke="#1F5C3F" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Tokri
+    </a>
+    <nav class="nav-actions">
+      <a class="icon-btn" href="index.html">Continue shopping</a>
+      <span data-auth-slot></span>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="max-width: 860px;">
+  <h1 style="margin-top:26px;">Your cart</h1>
+
+  <div id="cartContent"></div>
+
+  <div class="panel" id="checkoutPanel" style="display:none;">
+    <div class="summary-row"><span>Subtotal</span><span id="subtotal"></span></div>
+    <div class="summary-row total"><span>Total</span><span id="totalAmount"></span></div>
+
+    <div class="field" style="margin-top:20px;">
+      <label for="address">Delivery address</label>
+      <textarea id="address" placeholder="House/flat no., street, landmark, area"></textarea>
+    </div>
+    <div class="field">
+      <label for="phone">Contact phone</label>
+      <input type="tel" id="phone" placeholder="For the shopkeeper / delivery person to reach you">
+    </div>
+
+    <p id="checkoutError" style="color:var(--berry); font-size:14px; display:none;"></p>
+    <p class="hint" style="margin-bottom:14px;">Cash on delivery. Orders are placed separately with each store.</p>
+    <button class="btn btn-primary btn-block" id="placeOrderBtn" type="button">Place order</button>
+  </div>
+</main>
+
+<script type="module" src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[debug] [2026-07-26T14:49:27.137Z] ----------------------------------------------------------------------
+[debug] [2026-07-26T14:49:27.139Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js projects:list
+[debug] [2026-07-26T14:49:27.139Z] CLI Version:   15.6.0
+[debug] [2026-07-26T14:49:27.139Z] Platform:      win32
+[debug] [2026-07-26T14:49:27.139Z] Node Version:  v22.19.0
+[debug] [2026-07-26T14:49:27.139Z] Time:          Sun Jul 26 2026 20:19:27 GMT+0530 (India Standard Time)
+[debug] [2026-07-26T14:49:27.139Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-07-26T14:49:27.142Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-07-26T14:49:27.181Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-07-26T14:49:27.182Z] > authorizing via signed-in user (2308410100006@recsonbhadra.ac.in)
+[debug] [2026-07-26T14:49:27.184Z] Checked if tokens are valid: false, expires at: 1770985054643
+[debug] [2026-07-26T14:49:27.184Z] Checked if tokens are valid: false, expires at: 1770985054643
+[debug] [2026-07-26T14:49:27.184Z] > refreshing access token with scopes: []
+[debug] [2026-07-26T14:49:27.185Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-07-26T14:49:27.185Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-07-26T14:49:27.498Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-07-26T14:49:27.498Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-07-26T14:49:27.499Z] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-07-26T14:49:27.500Z] FirebaseError: Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+    at invalidCredentialError (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\auth.js:177:12)
+    at refreshTokens (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\auth.js:590:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getAccessToken (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:49:18)
+    at async Client.addAuthHeader (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:179:21)
+    at async Client.request (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:126:34)
+    at async getProjectPage (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:287:17)
+    at async getFirebaseProjectPage (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:304:23)
+    at async listFirebaseProjects (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:333:29)
+    at async Command.actionFn (C:\Users\AKASH G\AppData\Roaming\npm\node_modules\firebase-tools\lib\commands\projects-list.js:51:20)
+[error] 
+[error] Error: Failed to list Firebase projects. See firebase-debug.log for more info.
