@@ -92,7 +92,9 @@ modeSwitch.addEventListener("click", (e) => {
 function friendlyError(err) {
   const code = err?.code || "";
   if (code.includes("email-already-in-use")) return "That email already has an account — try logging in instead.";
-  if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) return "Incorrect email or password.";
+  if (code.includes("user-not-found")) return "This email is not registered. Please create an account below.";
+  if (code.includes("wrong-password")) return "Incorrect password. Please try again.";
+  if (code.includes("invalid-credential")) return "Incorrect password, or this email is not registered yet.";
   if (code.includes("weak-password")) return "Password should be at least 6 characters.";
   if (code.includes("invalid-email")) return "That email address doesn't look right.";
   if (code.includes("api-key") || code.includes("invalid-api-key")) return "Firebase isn't configured yet — check js/firebase-config.js.";
@@ -132,7 +134,7 @@ authForm.addEventListener("submit", async (e) => {
     authError.textContent = friendlyError(err);
     authError.style.display = "block";
     submitBtn.disabled = false;
-    renderMode();
+    submitBtn.textContent = mode === "login" ? "Log in" : "Create account";
   }
 });
 

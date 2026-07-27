@@ -1,10 +1,22 @@
 import { authService } from "./services/authService.js";
 import { appStore } from "./store/appStore.js";
 
+// Immediately hide the page to prevent flashing unauthorized content
+document.documentElement.style.visibility = "hidden";
+
+// Safety fallback unhide
+const unhideTimer = setTimeout(() => {
+  document.documentElement.style.visibility = "";
+}, 1500);
+
 // Setup global auth listener and routing guard
 authService.onAuthChanged((profile) => {
   appStore.setUser(profile);
-  enforceRouting(profile);
+  const redirected = enforceRouting(profile);
+  if (!redirected) {
+    clearTimeout(unhideTimer);
+    document.documentElement.style.visibility = "";
+  }
 });
 
 function enforceRouting(profile) {
@@ -17,19 +29,23 @@ function enforceRouting(profile) {
 
   if (profile) {
     if (profile.role === "shopkeeper") {
-      if (isMarketplace || isAuthPage) {
+      if (isCart || isOrders || isAuthPage) {
         window.location.href = "shop-dashboard.html";
+        return true;
       }
     } else if (profile.role === "customer") {
       if (isDashboard || isAuthPage) {
         window.location.href = "index.html";
+        return true;
       }
     }
   } else {
     if (isDashboard || isOrders) {
       window.location.href = "auth.html";
+      return true;
     }
   }
+  return false;
 }
 
 export function renderAuthNav(root = document) {

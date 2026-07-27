@@ -142,7 +142,8 @@ async function loadItems() {
       });
     });
   } catch (err) {
-    list.innerHTML = `<p class="empty">Failed to load items: ${escapeHtml(err.message)}</p>`;
+    console.error("Items load error:", err);
+    list.innerHTML = `<p class="empty">Failed to load items. Please try again later.</p>`;
   }
 }
 
@@ -161,6 +162,15 @@ const NEXT_LABEL = {
 };
 
 async function loadOrders() {
+  const STATUS_META = {
+    placed: { label: "Placed", class: "badge-placed", icon: "📦" },
+    accepted: { label: "Accepted", class: "badge-accepted", icon: "🤝" },
+    packed: { label: "Packed & Ready", class: "badge-packed", icon: "🛍️" },
+    out_for_delivery: { label: "Out for Delivery", class: "badge-out_for_delivery", icon: "🛵" },
+    delivered: { label: "Delivered", class: "badge-delivered", icon: "✅" },
+    cancelled: { label: "Cancelled", class: "badge-cancelled", icon: "❌" }
+  };
+
   const list = document.getElementById("ordersList");
   try {
     const orders = await orderService.getStoreOrders(uid);
@@ -174,19 +184,38 @@ async function loadOrders() {
     }
 
     list.innerHTML = orders.map(o => {
-      const itemsText = o.items.map(i => `${i.qty} × ${escapeHtml(i.name)}`).join(", ");
+      const meta = STATUS_META[o.status] || { label: o.status.replaceAll("_", " "), class: "badge-placed", icon: "•" };
       const next = NEXT_STATUS[o.status];
+
+      const itemsHtml = o.items.map(i => {
+        const imgHtml = i.imageUrl 
+          ? `<img class="order-item-thumb" src="${escapeHtml(i.imageUrl)}" alt="${escapeHtml(i.name)}">` 
+          : `<div class="order-item-thumb-placeholder"></div>`;
+        return `
+          <div class="order-item-row">
+            ${imgHtml}
+            <div class="order-item-info">
+              <span class="order-item-name">${escapeHtml(i.name)}</span>
+              <span class="order-item-qty">Qty: ${i.qty} · ${formatPrice(i.price)}</span>
+            </div>
+            <div class="order-item-price">${formatPrice(i.price * i.qty)}</div>
+          </div>`;
+      }).join("");
+
       return `
         <div class="order-card">
           <div class="order-head">
             <div>
-              <strong>${escapeHtml(o.buyerName || "Customer")}</strong> · ${escapeHtml(o.buyerPhone || "")}
-              <div class="meta" style="color:var(--muted); font-size:12.5px;">${timeAgo(o.createdAt)} · ${escapeHtml(o.deliveryAddress || "")}</div>
+              <strong style="font-size: 16px; color: var(--ink);">${escapeHtml(o.buyerName || "Customer")}</strong> · ${escapeHtml(o.buyerPhone || "")}
+              <div class="meta" style="color:var(--muted); font-size:12.5px; margin-top:2px;">${timeAgo(o.createdAt)} · ${escapeHtml(o.deliveryAddress || "")}</div>
             </div>
-            <span class="badge badge-${o.status}">${o.status.replaceAll("_", " ")}</span>
+            <span class="badge ${meta.class}">${meta.icon} ${meta.label}</span>
           </div>
-          <div class="order-items">${itemsText}</div>
-          <div style="font-weight:700;">${formatPrice(o.totalAmount)}</div>
+          <div class="order-items-list">${itemsHtml}</div>
+          <div class="order-foot" style="margin-bottom: 16px;">
+            <span style="color:var(--muted); font-size:13.5px;">Total Earnings</span>
+            <div class="order-total-price">${formatPrice(o.totalAmount)}</div>
+          </div>
           <div class="order-actions">
             ${next ? `<button class="btn btn-dark btn-sm" data-next="${o.orderId}" data-status="${next}" type="button">${NEXT_LABEL[o.status]}</button>` : ""}
             ${!["delivered", "cancelled"].includes(o.status) ? `<button class="btn btn-danger btn-sm" data-cancel="${o.orderId}" type="button">Cancel order</button>` : ""}
@@ -208,7 +237,8 @@ async function loadOrders() {
       });
     });
   } catch (err) {
-    list.innerHTML = `<p class="empty">Failed to load orders: ${escapeHtml(err.message)}</p>`;
+    console.error("Orders load error:", err);
+    list.innerHTML = `<p class="empty">Failed to load orders. Please try again later.</p>`;
   }
 }
 

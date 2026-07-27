@@ -515,12 +515,12 @@ textarea { resize: vertical; min-height: 100px; }
 }
 .badge::before { content:''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-.badge-placed { background: #FFF3E0; color: #E65100; }
-.badge-accepted { background: #E3F2FD; color: #0D47A1; }
-.badge-packed { background: #EDE7F6; color: #4A148C; }
-.badge-out_for_delivery { background: #FFFDE7; color: #F57F17; }
-.badge-delivered { background: #E8F5E9; color: #1B5E20; }
-.badge-cancelled { background: #FFEBEE; color: #B71C1C; }
+.badge-placed { background: #F0F9FF; color: #0369A1; border: 1px solid #E0F2FE; }
+.badge-accepted { background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; }
+.badge-packed { background: #FAF5FF; color: #7E22CE; border: 1px solid #E9D5FF; }
+.badge-out_for_delivery { background: #FEF3C7; color: #D97706; border: 1px solid #FDE68A; }
+.badge-delivered { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
+.badge-cancelled { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
 
 /* ==========================================================================
    Dashboard / Panels
@@ -722,4 +722,83 @@ textarea { resize: vertical; min-height: 100px; }
   .item-row { grid-template-columns: 50px 1fr auto; gap: 12px; }
   .item-row .thumb { width: 50px; height: 50px; }
   .item-row button { padding: 6px 10px; font-size: 12px; }
+}
+
+/* ==========================================================================
+   Order Card Detailed Item Rows
+   ========================================================================== */
+.order-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 16px 0;
+  background: var(--paper);
+  padding: 12px 18px;
+  border-radius: var(--radius-m);
+  border: 1px solid rgba(26, 37, 30, 0.03);
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(26, 37, 30, 0.08);
+}
+.order-item-row:last-child {
+  border-bottom: none;
+}
+
+.order-item-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+  background: var(--mist);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.order-item-thumb-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-s);
+  background: var(--mist) url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='1.5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 9H20L18.5 20.5C18.4 21.3 17.7 22 16.9 22H7.1C6.3 22 5.6 21.3 5.5 20.5L4 9Z' stroke-linejoin='round'/%3E%3Cpath d='M8 9C8 5 9.5 2 12 2C14.5 2 16 5 16 9' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center;
+  background-size: 22px;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.order-item-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.order-item-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.order-item-qty {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.order-item-price {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--basil);
+}
+
+.order-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(26, 37, 30, 0.05);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.order-total-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
 }

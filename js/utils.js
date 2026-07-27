@@ -74,3 +74,41 @@ export function timeAgo(date) {
 export function escapeHtml(str = "") {
   return str.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+
+export function protectSourceCode() {
+  if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+    return;
+  }
+
+  document.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+  }, false);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "F12") {
+      e.preventDefault();
+    }
+    if (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C" || e.key === "i" || e.key === "j" || e.key === "c")) {
+      e.preventDefault();
+    }
+    if (e.ctrlKey && (e.key === "U" || e.key === "u")) {
+      e.preventDefault();
+    }
+  }, false);
+
+  // Debugger loop to hinder open console inspection
+  setInterval(() => {
+    try {
+      (function() {
+        (function a() {
+          debugger;
+          a();
+        }());
+      }());
+    } catch (err) {}
+  }, 1000);
+}
+
+try {
+  protectSourceCode();
+} catch (err) {}

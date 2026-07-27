@@ -37,7 +37,7 @@ export const orderService = {
           deliveryAddress,
           storeId,
           storeName: group.storeName,
-          items: group.lines.map(l => ({ itemId: l.itemId, name: l.name, price: l.price, qty: l.qty })),
+          items: group.lines.map(l => ({ itemId: l.itemId, name: l.name, price: l.price, qty: l.qty, imageUrl: l.imageUrl || "" })),
           totalAmount,
           status: "placed",
           createdAt: Date.now()
